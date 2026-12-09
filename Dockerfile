@@ -6,7 +6,7 @@
 # Stdin:  docker run --rm -i -e GPTZERO_API_KEY turingtongue check - < article.txt
 
 # --- build stage: produce the wheel from the locked sources ----------------------------
-FROM python:3.14.10-slim AS build
+FROM python:3.15.0-slim AS build
 COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /usr/local/bin/uv
 WORKDIR /src
 COPY pyproject.toml uv.lock README.md LICENSE ./
@@ -15,7 +15,7 @@ RUN uv build --wheel --out-dir /dist \
     && uv export --locked --no-dev --no-emit-project --output-file /dist/requirements.txt
 
 # --- runtime stage: wheel only, non-root ------------------------------------------------
-FROM python:3.14.10-slim
+FROM python:3.15.0-slim
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="turingtongue" \
       org.opencontainers.image.description="Ensemble over existing AI-text detection services: HUMAN / AI / NO_VERDICT" \
