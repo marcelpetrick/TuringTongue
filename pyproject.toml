@@ -34,7 +34,7 @@ turingtongue = "turingtongue.cli.main:main"
 
 [project.optional-dependencies]
 browser = [
-    "playwright==1.65.2",
+    "playwright==1.65.3",
 ]
 
 [build-system]
